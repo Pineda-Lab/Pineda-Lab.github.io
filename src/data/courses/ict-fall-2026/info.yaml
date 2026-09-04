@@ -70,8 +70,11 @@ en:
     - component: "Student Presentations"
       percentage: 20
       description: "Presentation of emerging IT topics in organizations."
-    - component: "Exams"
-      percentage: 40
+    - component: "Quick Exams"
+      percentage: 10
+      description: "Short theoretical quizzes on the course topics."
+    - component: "Final Exam"
+      percentage: 30
       description: "Theoretical-practical exam covering the course topics."
   policies:
     - "Attendance carries no direct percentage weight in the final grade. However, a minimum of 80% attendance is required to be eligible for continuous assessment and the final ordinary exam."
@@ -155,8 +158,11 @@ es:
     - component: "Presentaciones del Alumnado"
       percentage: 20
       description: "Exposición de temas emergentes de TI en las organizaciones."
-    - component: "Exámenes"
-      percentage: 40
+    - component: "Exámenes Rápidos"
+      percentage: 10
+      description: "Exámenes teóricos sobre los temas del curso."
+    - component: "Exámen Final"
+      percentage: 30
       description: "Examen teórico-práctico sobre los temas del curso."
   policies:
     - "La asistencia no tiene un valor porcentual directo sobre la calificación final. Sin embargo, se requiere un mínimo del 80% de asistencia para tener derecho a la evaluación continua y al examen ordinario final."
