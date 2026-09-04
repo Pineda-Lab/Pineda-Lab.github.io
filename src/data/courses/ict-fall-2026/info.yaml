@@ -1,10 +1,170 @@
 en:
   name: "Information and Communication Technologies"
-  description: ""
-  classroomUrl: ""
-  syllabus: ""
+  description: "This course prepares Business Administration students to strategically use Information and Communication Technologies as a core driver of managerial decision-making. Over the semester, students will cover information systems, cybersecurity, spreadsheets, databases, and Artificial Intelligence as a complementary tool for optimizing document management and organizational productivity."
+  classroomUrl: "https://classroom.google.com/c/ODc3NTQzNzg4NzUz?cjc=fl5wmudx"
+  syllabus: "syllabus.pdf"
+  logistics:
+    schedule: "Tuesdays and Fridays, 8:00–10:00 AM"
+    location: "Room C003"
+  staff:
+    - name: "Dr. Arturo López Pineda"
+      role: "Instructor"
+      email: "arturolp@enesmorelia.unam.mx"
+      photo: "/images/people/arturo-headshot.png"
+  topics:
+    - title: "Module 1. ICT in Organizations"
+      subtopics:
+        - "Concepts and Importance of ICT in Organizations"
+        - "Hardware and Software"
+        - "Organizations' Online Presence"
+        - "Cloud Computing"
+        - "Internet of Things (IoT)"
+    - title: "Module 2. Information Systems"
+      subtopics:
+        - "Basic Concepts"
+        - "Classification of Information Systems"
+        - "Enterprise Systems"
+        - "Impact of Information Systems on Organizations"
+    - title: "Module 3. Information Security"
+      subtopics:
+        - "Basic Concepts"
+        - "Information Security Risks"
+        - "Ethics in Organizations"
+    - title: "Module 4. Digital Documents"
+      subtopics:
+        - "Document Visualization and Outlining Tools"
+        - "Mail Merge and Connecting to External Data"
+        - "Document References"
+        - "Collaborative Work and Document Revisions"
+        - "Integrating Form Controls"
+        - "Images"
+    - title: "Module 5. Information Presentation Tools"
+      subtopics:
+        - "Introduction to Information Presentation Tools"
+        - "Use and Function of Visual Media"
+        - "Best Practices"
+        - "Classification of Presentation Tools"
+        - "Planning, Integration, and Development of Visual Media"
+    - title: "Module 6. Spreadsheets"
+      subtopics:
+        - "Spreadsheet Fundamentals"
+        - "Intermediate Functions"
+        - "Conditional Formatting"
+        - "Data Analysis Tools"
+        - "Data Validation"
+        - "Pivot Tables and Charts"
+        - "Form Controls"
+        - "Introduction to Macros"
+    - title: "Module 7. Databases and Their Impact on Organizational Performance and Decision-Making"
+      subtopics:
+        - "Basic Concepts"
+        - "Data Analysis Tools"
+        - "Market Intelligence"
+  grading:
+    - component: "Use of Tools"
+      percentage: 20
+      description: "Computer-based practice solving data, formula, and automation problems in real time during class."
+    - component: "Case Analysis"
+      percentage: 20
+      description: "Resolution of business cases presented as short executive reports."
+    - component: "Student Presentations"
+      percentage: 20
+      description: "Presentation of emerging IT topics in organizations."
+    - component: "Exams"
+      percentage: 40
+      description: "Theoretical-practical exam covering the course topics."
+  policies:
+    - "Attendance carries no direct percentage weight in the final grade. However, a minimum of 80% attendance is required to be eligible for continuous assessment and the final ordinary exam."
+    - "All submitted work (assignments, presentations, and projects) must be original. Generative AI tools may be used only for research, brainstorming, or grammar review, but not to draft the final content. The instructor reserves the right to request an in-person oral defense of any submitted work; if the student cannot demonstrate mastery of the topic or authorship of the text during that defense, the activity will be voided (a grade of zero)."
+  readingsNote: "Available at the UNAM digital library (bidi.unam.mx) as downloadable PDFs."
+  readings:
+    - label: "Cohen Karen, D., & Asín Lares, E. (2014). Tecnologías de la Información. Estrategias y transformación en los negocios (6th ed.). Mexico City: McGraw-Hill Interamericana."
+    - label: "Franklin, F. (2019). Introducción a la administración. Evolución, aplicaciones y tendencias (1st ed.). Mexico City: Cengage Learning."
+    - label: "Laudon, K., & Laudon, J. (2020). Management Information Systems: Managing the Digital Firm (16th ed.). New York: Pearson Education."
+    - label: "Sousa, K., & Oz, E. (2015). Management Information Systems (7th ed.). Stamford, CT: Cengage Learning."
+    - label: "Stair, R., & Reynolds, G. (2018). Principles of Information Systems (13th ed.). Boston, MA: Cengage."
 es:
   name: "Tecnologías de la Información y Comunicación"
-  description: ""
-  classroomUrl: ""
-  syllabus: ""
+  description: "Este curso capacita al estudiante de Administración en el uso estratégico de las Tecnologías de la Información y la Comunicación como motor principal para la toma de decisiones gerenciales. A lo largo del semestre se abordarán sistemas de información, ciberseguridad, hojas de cálculo, bases de datos e Inteligencia Artificial como herramienta complementaria para optimizar la gestión documental y la productividad en las organizaciones."
+  classroomUrl: "https://classroom.google.com/c/ODc3NTQzNzg4NzUz?cjc=fl5wmudx"
+  syllabus: "syllabus.pdf"
+  logistics:
+    schedule: "Martes y Viernes de 8:00am a 10:00am"
+    location: "Salón C003"
+  staff:
+    - name: "Dr. Arturo López Pineda"
+      role: "Profesor"
+      email: "arturolp@enesmorelia.unam.mx"
+      photo: "/images/people/arturo-headshot.png"
+  topics:
+    - title: "Módulo 1. TIC en las organizaciones"
+      subtopics:
+        - "Conceptos e importancia de las TIC en las organizaciones"
+        - "Hardware y software"
+        - "Presencia online de las organizaciones"
+        - "Cómputo en la nube"
+        - "Internet de las cosas (IoT)"
+    - title: "Módulo 2. Sistemas de información"
+      subtopics:
+        - "Conceptos básicos"
+        - "Clasificación de Sistemas de Información"
+        - "Sistemas Empresariales"
+        - "Impacto de los sistemas de información en las organizaciones"
+    - title: "Módulo 3. Seguridad de la información"
+      subtopics:
+        - "Conceptos básicos"
+        - "Riesgos de la seguridad informática"
+        - "Ética en las organizaciones"
+    - title: "Módulo 4. Documentos Digitales"
+      subtopics:
+        - "Herramientas de visualización y esquema de documentos"
+        - "Correspondencia y conexión con datos externos"
+        - "Referencias de un documento"
+        - "Trabajo colaborativo y revisiones en documentos"
+        - "Integración de controles de formulario"
+        - "Imagen"
+    - title: "Módulo 5. Herramientas de presentación de información"
+      subtopics:
+        - "Introducción a las herramientas de presentación de información"
+        - "Uso y función de los medios visuales"
+        - "Mejores prácticas"
+        - "Clasificación de herramientas de presentación"
+        - "Planeación, integración y desarrollo del medio visual"
+    - title: "Módulo 6. Hoja de cálculo"
+      subtopics:
+        - "Fundamentos de las hojas de cálculo"
+        - "Funciones intermedias"
+        - "Formato condicional"
+        - "Herramientas de análisis de datos"
+        - "Validación de datos"
+        - "Tablas y gráficos dinámicas"
+        - "Controles de formulario"
+        - "Introducción a macros"
+    - title: "Módulo 7. Bases de datos y su impacto en el desempeño y la toma de decisiones en las organizaciones"
+      subtopics:
+        - "Conceptos básicos"
+        - "Herramientas de análisis de datos"
+        - "Inteligencia de Mercado"
+  grading:
+    - component: "Uso de Herramientas"
+      percentage: 20
+      description: "Prácticas en computadora para resolver problemas de datos, fórmulas y automatización en tiempo real durante la clase."
+    - component: "Análisis de Casos"
+      percentage: 20
+      description: "Resolución de casos de negocio presentados en reportes ejecutivos breves."
+    - component: "Presentaciones del Alumnado"
+      percentage: 20
+      description: "Exposición de temas emergentes de TI en las organizaciones."
+    - component: "Exámenes"
+      percentage: 40
+      description: "Examen teórico-práctico sobre los temas del curso."
+  policies:
+    - "La asistencia no tiene un valor porcentual directo sobre la calificación final. Sin embargo, se requiere un mínimo del 80% de asistencia para tener derecho a la evaluación continua y al examen ordinario final."
+    - "Todos los trabajos entregados (tareas, presentaciones y proyectos) deben ser de autoría propia. El uso de herramientas de Inteligencia Artificial está permitido únicamente para búsqueda de información, lluvia de ideas, revisión gramatical, pero no para la redacción final del contenido. El profesor se reserva el derecho de solicitar una réplica oral presencial de cualquier trabajo entregado. Si el alumno no logra demostrar el dominio del tema o la autoría del texto durante la réplica, la actividad será anulada (calificación de 0)."
+  readingsNote: "Los pueden encontrar en la biblioteca digital (bidi.unam.mx) descargable en PDF."
+  readings:
+    - label: "Cohen Karen, D., y Asín Lares, E. (2014). Tecnologías de la Información. Estrategias y transformación en los negocios (6.ª ed.). Ciudad de México: McGraw-Hill Interamericana."
+    - label: "Franklin, F. (2019). Introducción a la administración. Evolución, aplicaciones y tendencias (1.ª ed.). Ciudad de México: Cengage Learning."
+    - label: "Laudon, K., y Laudon, J. (2020). Management Information Systems: Managing the Digital Firm (16.ª ed.). Nueva York: Pearson Education."
+    - label: "Sousa, K., y Oz, E. (2015). Management Information Systems (7.ª ed.). Stamford, CT, Estados Unidos: Cengage Learning."
+    - label: "Stair, R., y Reynolds, G. (2018). Principles of Information Systems (13.ª ed.). Boston, MA, Estados Unidos: Cengage."
