@@ -4,7 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Card from "../components/Card.astro";
 import { getLocale, useTranslations } from "../i18n/utils";
-import { parseTerm, isCurrentTerm, sortTermsDescending, courseTermSlug } from "../utils/academicTerm";
+import { parseTerm, isCurrentTerm, sortTermsDescending, courseTermSlug, chronologicalKey } from "../utils/academicTerm";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
@@ -19,10 +19,12 @@ const t = useTranslations(locale);
         <div>
           <h2 class="text-xl font-bold text-navy">{program.name}</h2>
           <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {program.courses.map((course) => (
+            {[...program.courses]
+              .sort((a, b) => chronologicalKey(sortTermsDescending(b.terms)[0]) - chronologicalKey(sortTermsDescending(a.terms)[0]))
+              .map((course) => (
               <Card>
                 <h3 class="font-semibold text-navy">{course.name}</h3>
-                <div class="mt-3 flex flex-wrap gap-2">
+                <div class="mt-4 flex flex-wrap gap-3">
                   {sortTermsDescending(course.terms).map((term) => {
                     const { season, year } = parseTerm(term);
                     const seasonLabel = season === "fall" ? t.teaching.fallLabel : t.teaching.springLabel;
@@ -31,14 +33,14 @@ const t = useTranslations(locale);
                       <a
                         href={getRelativeLocaleUrl(locale, `/teaching/${courseTermSlug(course.slug, term)}`)}
                         class:list={[
-                          "flex flex-col items-start gap-0.5 rounded-xl px-3 py-1.5 leading-tight transition-opacity hover:opacity-80",
+                          "flex flex-col items-start gap-1 rounded-2xl px-4 py-3 leading-tight transition-opacity hover:opacity-80",
                           current ? "bg-rose text-white" : "bg-slate-blue/10 text-slate-blue",
                         ]}
                       >
-                        <span class="text-sm font-semibold">
+                        <span class="text-base font-semibold">
                           {seasonLabel} {year}
                         </span>
-                        <span class="text-[11px] font-normal opacity-70">{term}</span>
+                        {locale === "es" && <span class="text-xs font-normal opacity-70">UNAM: {term}</span>}
                       </a>
                     );
                   })}

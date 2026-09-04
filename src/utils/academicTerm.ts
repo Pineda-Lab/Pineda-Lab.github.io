@@ -23,7 +23,7 @@ export function isCurrentTerm(term: string, referenceDate: Date = new Date()): b
   return term === getCurrentTerm(referenceDate);
 }
 
-function chronologicalKey(term: string): number {
+export function chronologicalKey(term: string): number {
   const { season, year } = parseTerm(term);
   return year * 2 + (season === "fall" ? 1 : 0);
 }

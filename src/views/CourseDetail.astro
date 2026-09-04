@@ -92,12 +92,13 @@ const navSections = [
 const { season, year } = parseTerm(termCode);
 const seasonLabel = season === "fall" ? t.teaching.fallLabel : t.teaching.springLabel;
 const current = isCurrentTerm(termCode);
+const termDisplay = locale === "es" ? `${seasonLabel} ${year} (UNAM: ${termCode})` : `${seasonLabel} ${year}`;
 
 const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
 ---
 
 <Layout title={`${course.name} · ${seasonLabel} ${year}`} description={course.description || t.teaching.description}>
-  <PageHeader eyebrow={`${seasonLabel} ${year} · ${termCode}`} title={course.name} description={course.description || undefined} />
+  <PageHeader eyebrow={termDisplay} title={course.name} description={course.description || undefined} />
 
   <section class="mx-auto max-w-4xl px-6 py-16 sm:py-20">
     <nav
@@ -131,9 +132,7 @@ const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
     <section id="info" data-course-section class="mt-6 scroll-mt-44">
       <Card>
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-lg font-semibold text-navy">
-            {seasonLabel} {year} <span class="font-normal text-slate-500">· {termCode}</span>
-          </h2>
+          <h2 class="text-lg font-semibold text-navy">{termDisplay}</h2>
           {current && (
             <span class="rounded-full bg-rose px-3 py-1 text-xs font-semibold text-white">
               {t.teaching.currentLabel}
