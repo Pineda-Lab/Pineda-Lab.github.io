@@ -1,7 +1,7 @@
 en:
   eyebrow: "Who we are"
   title: "People"
-  description: "Explore the Pineda Lab."
+  description: "Meet the Pineda Lab's principal investigator, explore thesis opportunities in AI in health, digital health, and clinical genomics, and see our alumni."
   piEyebrow: "Principal Investigator"
   piName: "Dr. Arturo López Pineda"
   piAffiliation: "Adjunct Professor, ENES Morelia, UNAM · National System of Researchers (SNI), Mexico"
@@ -24,23 +24,30 @@ en:
   joinTitle: "Join the Lab"
   joinDescription: "The Pineda Lab is looking for motivated students to develop their undergraduate or graduate thesis in AI in Health, digital health, or clinical genomics."
   joinEnesTitle: "Students at ENES Morelia, UNAM"
+  unamLogoAlt: "UNAM coat of arms"
   joinEnesDescription: "Dr. López Pineda is affiliated with ENES Morelia and can formally advise thesis projects for students enrolled in its undergraduate programs. If you're interested, reach out to discuss potential topics."
   joinOtherTitle: "Students at other institutions"
   joinOtherDescription: "Not enrolled at ENES Morelia? We're still glad to hear from you: reach out and we can discuss whether a co-advised thesis with your home institution is possible."
   joinContactLabel: "Get in touch about a thesis"
   alumniEyebrow: "Our alumni"
   alumniTitle: "Alumni"
-  alumniDescription: "Students who completed their thesis under the lab's guidance."
+  alumniDescription: "Students the lab has accompanied through their thesis work, whether as co-advisor or as a member of their thesis committee."
+  inProgressLabel: "In progress"
   alumni:
     - name: "Dr. Felipe Rodríguez Morán"
-      degree: "M.D. (Médico Cirujano y Partero)"
-      institution: 'Facultad de Ciencias Médicas y Biológicas "Dr. Ignacio Chávez", Universidad Michoacana de San Nicolás de Hidalgo'
-      role: "Co-advised his undergraduate thesis in Medicine"
+      theses:
+        - degree: "M.Sc. in Clinical Research (Maestría en Ciencias en Investigación Clínica)"
+          institution: "Centro de Investigación y Asistencia en Tecnología y Diseño del Estado de Jalisco (CIATEJ)"
+          role: "Member of his master's thesis committee"
+          inProgress: true
+        - degree: "M.D. (Médico Cirujano y Partero)"
+          institution: 'Facultad de Ciencias Médicas y Biológicas "Dr. Ignacio Chávez", Universidad Michoacana de San Nicolás de Hidalgo'
+          role: "Co-advised his undergraduate thesis in Medicine"
 
 es:
   eyebrow: "Quiénes somos"
   title: "Personas"
-  description: "Conoce el Pineda Lab."
+  description: "Conoce al investigador principal del Pineda Lab, las oportunidades de tesis en IA en salud, salud digital y genómica clínica, y a nuestros egresados."
   piEyebrow: "Investigador Principal"
   piName: "Dr. Arturo López Pineda"
   piAffiliation: "Profesor de Asignatura, ENES Morelia, UNAM · Sistema Nacional de Investigadores (SNI)"
@@ -63,15 +70,22 @@ es:
   joinTitle: "Únete al Laboratorio"
   joinDescription: "El Pineda Lab busca estudiantes motivados para desarrollar su tesis de licenciatura o posgrado en Inteligencia Artificial en Salud, Salud Digital o Genómica Clínica."
   joinEnesTitle: "Estudiantes de la ENES Morelia, UNAM"
+  unamLogoAlt: "Escudo de la UNAM"
   joinEnesDescription: "El Dr. López Pineda tiene adscripción en la ENES Morelia y puede asesorar formalmente proyectos de tesis de estudiantes inscritos en sus licenciaturas. Si te interesa, contáctanos para platicar sobre posibles temas."
   joinOtherTitle: "Estudiantes de otras instituciones"
   joinOtherDescription: "¿No estás inscrito en la ENES Morelia? Con gusto te escuchamos: contáctanos y podemos platicar si es posible una coasesoría de tesis con tu institución de origen."
   joinContactLabel: "Contáctanos sobre tu tesis"
   alumniEyebrow: "Nuestros egresados"
   alumniTitle: "Alumni"
-  alumniDescription: "Estudiantes que completaron su tesis bajo la guía del laboratorio."
+  alumniDescription: "Estudiantes a quienes el laboratorio ha acompañado en su tesis, ya sea como coasesor o como parte de su comité tutor."
+  inProgressLabel: "En curso"
   alumni:
     - name: "Dr. Felipe Rodríguez Morán"
-      degree: "Médico Cirujano y Partero"
-      institution: 'Facultad de Ciencias Médicas y Biológicas "Dr. Ignacio Chávez", Universidad Michoacana de San Nicolás de Hidalgo'
-      role: "Coasesoría de su tesis de licenciatura en Medicina"
+      theses:
+        - degree: "Maestría en Ciencias en Investigación Clínica"
+          institution: "Centro de Investigación y Asistencia en Tecnología y Diseño del Estado de Jalisco (CIATEJ)"
+          role: "Miembro del comité tutor de su tesis de maestría"
+          inProgress: true
+        - degree: "Médico Cirujano y Partero"
+          institution: 'Facultad de Ciencias Médicas y Biológicas "Dr. Ignacio Chávez", Universidad Michoacana de San Nicolás de Hidalgo'
+          role: "Coasesoría de su tesis de licenciatura en Medicina"
