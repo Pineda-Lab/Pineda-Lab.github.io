@@ -1,238 +1,266 @@
 ---
+import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Pill from "../components/Pill.astro";
+import IconBadge from "../components/IconBadge.astro";
+import OrcidIcon from "../components/OrcidIcon.astro";
+import Button from "../components/Button.astro";
+import Eyebrow from "../components/Eyebrow.astro";
 import research from "../data/research.yaml";
 import { getLocale, useTranslations } from "../i18n/utils";
+import { email, orcid, scholar } from "../utils/profiles";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const data = research[locale];
 
-const highlightType = locale === "es" ? "Artículo de Investigación" : "Research Article";
-
+// Server-rendered order (newest first) is also the table's default sort
 const publications = [...data.content.publications].sort((a: any, b: any) => Number(b.date) - Number(a.date));
 
-const years = [...new Set(publications.map((pub: any) => pub.date))].sort((a: any, b: any) => Number(b) - Number(a));
-const types = [...new Set(publications.map((pub: any) => pub.type))].sort();
+// Splits an author string so the PI's name (in any of its citation spellings) lands on odd indices, for bolding
+const piNamePattern = /((?:Arturo\s+)?L[oó]pez[- ]Pineda(?:,?\s*A\b\.?)?)/;
+const authorParts = (authors: string) => authors.split(piNamePattern);
 
-const yearCounts = new Map<string, number>();
-const typeCounts = new Map<string, number>();
-for (const pub of publications) {
-  yearCounts.set(pub.date, (yearCounts.get(pub.date) ?? 0) + 1);
-  typeCounts.set(pub.type, (typeCounts.get(pub.type) ?? 0) + 1);
+// The citation shown in the venue column: "Journal, 18(1), 93" or "Event, Location"
+function venueLine(pub: any): string | undefined {
+  if (pub.journal) {
+    const volume = pub.volume ? `, ${pub.volume}${pub.issue ? `(${pub.issue})` : ""}` : pub.issue ? `, (${pub.issue})` : "";
+    return `${pub.journal}${volume}${pub.page ? `, ${pub.page}` : ""}`;
+  }
+  if (pub.event) return [pub.event, pub.location].filter(Boolean).join(", ");
+  return undefined;
 }
+
+const lineCounts = new Map<string, number>();
+for (const pub of publications) lineCounts.set(pub.line, (lineCounts.get(pub.line) ?? 0) + 1);
+const lineOptions = [
+  { value: "all", label: t.publications.filterAll, count: publications.length },
+  // Ordered as in publications.yaml (the lab's tagline order), skipping lines with no publications yet
+  ...Object.entries(t.publications.lines as Record<string, string>)
+    .filter(([line]) => lineCounts.has(line))
+    .map(([line, label]) => ({ value: line, label, count: lineCounts.get(line) })),
+];
+
+const sortableColumns = [
+  { key: "date", label: t.publications.colYear, class: "w-20" },
+  { key: "venue", label: t.publications.colVenue, class: "hidden w-64 md:table-cell" },
+];
+
+const collaborateHref = `mailto:${email}?subject=${encodeURIComponent(t.publications.collaborateSubject)}`;
+
+const piName = "Arturo López Pineda";
+const publicationsSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: publications.map((pub: any, index: number) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "ScholarlyArticle",
+      headline: pub.title,
+      datePublished: pub.date,
+      author: { "@type": "Person", name: piName, sameAs: [orcid, scholar] },
+      ...(pub.journal && { isPartOf: { "@type": "Periodical", name: pub.journal } }),
+      ...(pub.url && { url: pub.url }),
+      ...(pub.keywords?.length && { keywords: pub.keywords.join(", ") }),
+    },
+  })),
+};
 ---
 
 <Layout title={t.nav.publications} description={data.text}>
   <PageHeader title={t.nav.publications} description={data.text} />
 
   <section class="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-    <div class="space-y-4 rounded-2xl bg-slate-50 p-4 sm:p-6">
-      <div class="flex flex-wrap items-center gap-2" role="group" aria-label={t.publications.filterYear}>
-        <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.publications.filterYear}</span>
-        <button
-          type="button"
-          data-filter-year="all"
-          aria-pressed="true"
-          class="filter-year-btn rounded-full border border-slate-blue bg-slate-blue px-3 py-1.5 text-sm font-medium text-white transition-colors"
-        >
-          {t.publications.filterAll} ({publications.length})
-        </button>
-        {
-          years.map((year: string) => (
-            <button
-              type="button"
-              data-filter-year={year}
-              aria-pressed="false"
-              class="filter-year-btn rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-navy/80 transition-colors hover:border-slate-blue/40 hover:text-slate-blue"
-            >
-              {year} ({yearCounts.get(year)})
-            </button>
-          ))
-        }
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2" role="group" aria-label={t.publications.filterType}>
-        <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.publications.filterType}</span>
-        <button
-          type="button"
-          data-filter-type="all"
-          aria-pressed="true"
-          class="filter-type-btn rounded-full border border-slate-blue bg-slate-blue px-3 py-1.5 text-sm font-medium text-white transition-colors"
-        >
-          {t.publications.filterAll} ({publications.length})
-        </button>
-        {
-          types.map((type: string) => (
-            <button
-              type="button"
-              data-filter-type={type}
-              aria-pressed="false"
-              class="filter-type-btn rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-navy/80 transition-colors hover:border-slate-blue/40 hover:text-slate-blue"
-            >
-              {type} ({typeCounts.get(type)})
-            </button>
-          ))
-        }
-      </div>
+    <div class="mb-8 flex flex-wrap items-center gap-3">
+      <p class="text-sm text-slate-600">{t.publications.profilesLabel}</p>
+      <IconBadge href={scholar} external>
+        <Icon name="graduation-cap" class="h-4 w-4" />
+        {t.people.scholarLabel}
+      </IconBadge>
+      <IconBadge href={orcid} external>
+        <OrcidIcon />
+        {t.people.orcidLabel}
+      </IconBadge>
     </div>
 
-    <p id="results-count" class="mt-6 text-sm text-slate-500">
-      {publications.length} {t.publications.resultsLabel}
-    </p>
-
-    <ul class="mt-4 space-y-4">
+    <div role="group" aria-label={t.publications.filterLine} class="glass-bar inline-flex max-w-full flex-wrap gap-1 rounded-full border border-white/70 p-1 shadow-[0_8px_32px_rgb(15_23_42/0.06)] ring-1 ring-slate-900/5">
       {
-        publications.map((pub: any) => {
-          const isHighlighted = pub.type === highlightType;
-          return (
-            <li
-              class:list={[
-                "publication-item rounded-2xl border p-6 transition-shadow hover:shadow-md",
-                isHighlighted ? "border-l-4 border-slate-blue/30 bg-slate-blue/5" : "border-slate-200 bg-white",
-              ]}
-              data-year={pub.date}
-              data-type={pub.type}
-            >
-              <div class="flex flex-wrap items-center gap-2">
-                <Pill tone={isHighlighted ? "solid" : "tint"} uppercase>
-                  {pub.type}
-                </Pill>
-                <span class="text-sm text-slate-500">{pub.date}</span>
-              </div>
-              <h3 class="mt-2 text-lg font-semibold leading-snug text-navy">{pub.title}</h3>
+        lineOptions.map((option, index) => (
+          <button
+            type="button"
+            data-line-filter={option.value}
+            aria-pressed={index === 0 ? "true" : "false"}
+            class="line-filter rounded-full px-4 py-1.5 text-sm font-medium text-navy/70 transition-colors hover:text-slate-blue aria-pressed:bg-slate-blue aria-pressed:text-white"
+          >
+            {option.label} <span class="opacity-60">{option.count}</span>
+          </button>
+        ))
+      }
+    </div>
 
-              <details class="group mt-3">
-                <summary class="flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-slate-blue hover:text-ice [&::-webkit-details-marker]:hidden">
-                  {data.details_title}
-                  <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path
-                      fill-rule="evenodd"
-                      d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </summary>
-                <dl class="mt-3 space-y-3 border-t border-slate-100 pt-3 text-sm">
-                  <div>
-                    <dt class="font-semibold text-slate-500">{data.details_authors}</dt>
-                    <dd class="mt-1 text-slate-600">{pub.authors}</dd>
-                  </div>
-                  {pub.journal && (
-                    <div>
-                      <dt class="font-semibold text-slate-500">{data.details_journal}</dt>
-                      <dd class="mt-1 text-slate-600">
-                        {pub.journal}
-                        {pub.volume && `, vol. ${pub.volume}`}
-                        {pub.issue && ` (${pub.issue})`}
-                        {pub.page && `, p. ${pub.page}`}
-                      </dd>
-                    </div>
-                  )}
-                  {pub.event && (
-                    <div>
-                      <dt class="font-semibold text-slate-500">{data.details_event}</dt>
-                      <dd class="mt-1 text-slate-600">
-                        {pub.event}
-                        {pub.location && ` · ${pub.location}`}
-                        {pub.page && `, p. ${pub.page}`}
-                      </dd>
-                    </div>
-                  )}
-                  <div>
-                    <dt class="font-semibold text-slate-500">{data.details_date}</dt>
-                    <dd class="mt-1 text-slate-600">{pub.date}</dd>
-                  </div>
-                  {pub.keywords?.length > 0 && (
-                    <div>
-                      <dt class="font-semibold text-slate-500">{data.details_keywords}</dt>
-                      <dd class="mt-2 flex flex-wrap gap-2">
-                        {pub.keywords.map((keyword: string) => <Pill>{keyword}</Pill>)}
-                      </dd>
-                    </div>
-                  )}
-                  {pub.url && (
-                    <div>
+    <div class="glass mt-6 overflow-hidden rounded-2xl">
+      <table class="w-full table-fixed text-left text-sm">
+        <thead class="border-b border-slate-900/5 bg-white/40 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <tr>
+            {
+              sortableColumns.slice(0, 1).map((column) => (
+                <th scope="col" class:list={["px-4 py-3 sm:px-6", column.class]} aria-sort="descending" data-sort-header={column.key}>
+                  <button type="button" data-sort-key={column.key} class="sort-btn inline-flex items-center gap-1 uppercase hover:text-slate-blue">
+                    {column.label}
+                    <Icon name="caret-down" class="sort-icon h-3.5 w-3.5 transition-transform" />
+                  </button>
+                </th>
+              ))
+            }
+            <th scope="col" class="px-4 py-3 sm:px-6">{t.publications.colTitle}</th>
+            {
+              sortableColumns.slice(1).map((column) => (
+                <th scope="col" class:list={["px-4 py-3 sm:px-6", column.class]} aria-sort="none" data-sort-header={column.key}>
+                  <button type="button" data-sort-key={column.key} class="sort-btn inline-flex items-center gap-1 uppercase hover:text-slate-blue">
+                    {column.label}
+                    <Icon name="caret-down" class="sort-icon h-3.5 w-3.5 opacity-0 transition-transform" />
+                  </button>
+                </th>
+              ))
+            }
+            <th scope="col" class="w-12 px-4 py-3 sm:px-6"><span class="sr-only">{t.publications.viewPublicationLabel}</span></th>
+          </tr>
+        </thead>
+        <tbody id="publications-body" class="divide-y divide-slate-900/5">
+          {
+            publications.map((pub: any, index: number) => {
+              const venue = venueLine(pub);
+              return (
+                <tr
+                  class="publication-row align-top transition-colors hover:bg-white/50"
+                  data-line={pub.line}
+                  data-date={pub.date}
+                  data-venue={(pub.journal ?? pub.event ?? "").toLowerCase()}
+                  data-index={index}
+                >
+                  <td class="px-4 py-4 tabular-nums text-slate-500 sm:px-6">{pub.date}</td>
+                  <td class="px-4 py-4 sm:px-6">
+                    <p class="font-semibold leading-snug text-navy">{pub.title}</p>
+                    <p class="mt-1 text-xs text-slate-500 md:hidden">
+                      {pub.type}
+                      {venue && <span class="italic"> · {venue}</span>}
+                    </p>
+                    <details class="group mt-2">
+                      <summary class="inline-flex cursor-pointer list-none items-center gap-1 text-xs font-medium text-slate-blue hover:text-ice-ink [&::-webkit-details-marker]:hidden">
+                        {data.details_title}
+                        <Icon name="caret-down" class="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
+                      </summary>
+                      <p class="mt-2 text-xs leading-relaxed text-slate-600">
+                        {authorParts(pub.authors).map((part, i) => (i % 2 ? <strong class="font-semibold text-navy">{part}</strong> : part))}
+                      </p>
+                      {pub.keywords?.length > 0 && (
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                          {pub.keywords.map((keyword: string) => <Pill>{keyword}</Pill>)}
+                        </div>
+                      )}
+                    </details>
+                  </td>
+                  <td class="hidden px-4 py-4 sm:px-6 md:table-cell">
+                    <span class="block text-xs text-slate-500">{pub.type}</span>
+                    <span class="mt-0.5 block italic text-slate-600">{venue ?? "—"}</span>
+                  </td>
+                  <td class="px-4 py-4 text-right sm:px-6">
+                    {pub.url && (
                       <a
                         href={pub.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 font-medium text-slate-blue hover:text-ice"
+                        class="inline-flex text-slate-blue hover:text-ice-ink"
+                        title={t.publications.viewPublicationLabel}
                       >
-                        {t.publications.viewPublicationLabel}
-                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                          <path
-                            fill-rule="evenodd"
-                            d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414Z"
-                            clip-rule="evenodd"
-                          />
-                        </svg>
+                        <Icon name="arrow-square-out" class="h-5 w-5" />
+                        <span class="sr-only">{t.publications.viewPublicationLabel}: {pub.title}</span>
                       </a>
-                    </div>
-                  )}
-                </dl>
-              </details>
-            </li>
-          );
-        })
-      }
-    </ul>
+                    )}
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
 
-    <p id="empty-state" class="mt-10 hidden text-center text-slate-500">{t.publications.emptyState}</p>
+    <div class="glass mt-16 flex flex-col gap-6 rounded-3xl p-8 sm:p-10 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-2xl">
+        <Eyebrow>{t.publications.collaborateEyebrow}</Eyebrow>
+        <h2 class="mt-2 text-2xl font-bold text-navy sm:text-3xl">{t.publications.collaborateTitle}</h2>
+        <p class="mt-3 leading-relaxed text-slate-600">{t.publications.collaborateDescription}</p>
+      </div>
+      <Button href={collaborateHref} class="inline-flex shrink-0 items-center gap-2 self-start md:self-center">
+        <Icon name="envelope-simple" class="h-4 w-4" />
+        {t.publications.collaborateButton}
+      </Button>
+    </div>
   </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(publicationsSchema)} />
 </Layout>
 
 <script>
-  const yearButtons = document.querySelectorAll<HTMLButtonElement>(".filter-year-btn");
-  const typeButtons = document.querySelectorAll<HTMLButtonElement>(".filter-type-btn");
-  const items = document.querySelectorAll<HTMLLIElement>(".publication-item");
-  const emptyState = document.getElementById("empty-state");
-  const resultsCount = document.getElementById("results-count");
-  const resultsSuffix = resultsCount?.textContent?.replace(/^\d+\s*/, "") ?? "";
+  const body = document.getElementById("publications-body")!;
+  const rows = [...body.querySelectorAll<HTMLTableRowElement>(".publication-row")];
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>(".line-filter");
+  const sortButtons = document.querySelectorAll<HTMLButtonElement>(".sort-btn");
 
-  let currentYear = "all";
-  let currentType = "all";
-
-  function setActive(buttons: NodeListOf<HTMLButtonElement>, activeButton: HTMLButtonElement) {
-    buttons.forEach((btn) => {
-      const active = btn === activeButton;
-      btn.setAttribute("aria-pressed", String(active));
-      btn.classList.toggle("bg-slate-blue", active);
-      btn.classList.toggle("text-white", active);
-      btn.classList.toggle("border-slate-blue", active);
-      btn.classList.toggle("border-slate-200", !active);
-      btn.classList.toggle("bg-white", !active);
-      btn.classList.toggle("text-navy/80", !active);
-    });
+  // Research-line filter. Mirrored in ?line= so a filtered view can be linked
+  // to (the Home pillars do) and survives a reload.
+  function applyLine(button: HTMLButtonElement) {
+    const line = button.dataset.lineFilter ?? "all";
+    filterButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === button)));
+    rows.forEach((row) => row.classList.toggle("hidden", line !== "all" && row.dataset.line !== line));
+    const url = new URL(window.location.href);
+    if (line === "all") url.searchParams.delete("line");
+    else url.searchParams.set("line", line);
+    history.replaceState(null, "", url);
   }
 
-  function applyFilters() {
-    let visibleCount = 0;
-    items.forEach((item) => {
-      const matchesYear = currentYear === "all" || item.dataset.year === currentYear;
-      const matchesType = currentType === "all" || item.dataset.type === currentType;
-      const matches = matchesYear && matchesType;
-      item.classList.toggle("hidden", !matches);
-      if (matches) visibleCount += 1;
-    });
-    emptyState?.classList.toggle("hidden", visibleCount !== 0);
-    if (resultsCount) resultsCount.textContent = `${visibleCount} ${resultsSuffix}`;
+  filterButtons.forEach((button) => button.addEventListener("click", () => applyLine(button)));
+
+  const initialLine = new URLSearchParams(window.location.search).get("line");
+  const initialButton = [...filterButtons].find((btn) => btn.dataset.lineFilter === initialLine);
+  if (initialButton) applyLine(initialButton);
+
+  // Sortable columns: date (numeric) and venue (alphabetical, entries without one last).
+  // Clicking the active column flips its direction; ties keep the newest-first server order.
+  let sortKey = "date";
+  let ascending = false;
+
+  function compare(a: HTMLTableRowElement, b: HTMLTableRowElement): number {
+    let result = 0;
+    if (sortKey === "date") {
+      result = Number(a.dataset.date) - Number(b.dataset.date);
+    } else {
+      const va = a.dataset.venue ?? "";
+      const vb = b.dataset.venue ?? "";
+      if (!va || !vb) return !va && !vb ? 0 : va ? -1 : 1;
+      result = va.localeCompare(vb, document.documentElement.lang);
+    }
+    if (!ascending) result = -result;
+    return result || Number(a.dataset.index) - Number(b.dataset.index);
   }
 
-  yearButtons.forEach((button) => {
+  sortButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      currentYear = button.dataset.filterYear ?? "all";
-      setActive(yearButtons, button);
-      applyFilters();
-    });
-  });
+      const key = button.dataset.sortKey!;
+      ascending = key === sortKey ? !ascending : key === "venue";
+      sortKey = key;
+      rows.sort(compare).forEach((row) => body.appendChild(row));
 
-  typeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      currentType = button.dataset.filterType ?? "all";
-      setActive(typeButtons, button);
-      applyFilters();
+      document.querySelectorAll<HTMLElement>("[data-sort-header]").forEach((th) => {
+        const on = th.dataset.sortHeader === sortKey;
+        th.setAttribute("aria-sort", on ? (ascending ? "ascending" : "descending") : "none");
+        const icon = th.querySelector(".sort-icon");
+        icon?.classList.toggle("opacity-0", !on);
+        icon?.classList.toggle("rotate-180", on && ascending);
+      });
     });
   });
 </script>
