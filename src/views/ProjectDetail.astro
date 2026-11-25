@@ -5,6 +5,8 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
 import Pill from "../components/Pill.astro";
+import Icon from "../components/Icon.astro";
+import IconBadge from "../components/IconBadge.astro";
 import LogoWatermark from "../components/LogoWatermark.astro";
 import { getLocale, useTranslations } from "../i18n/utils";
 import { getProject } from "../utils/projects";
@@ -30,7 +32,7 @@ const projectsHref = `${getRelativeLocaleUrl(locale, "/")}#projects`;
 const hasRole = Boolean(project.role);
 const hasCollaborators = Boolean(project.collaborators?.length);
 const hasBioethics = Boolean(project.bioethics);
-const hasSubprojects = Boolean(project.subprojects?.length);
+const hasThemes = Boolean(project.themes?.length);
 const hasFunding = Boolean(project.funding);
 
 const navSections = [
@@ -38,7 +40,7 @@ const navSections = [
   hasBioethics && { id: "bioethics", label: t.projects.bioethicsLabel },
   hasFunding && { id: "funding", label: t.projects.fundingLabel },
   hasCollaborators && { id: "collaborators", label: t.projects.collaboratorsLabel },
-  hasSubprojects && { id: "subprojects", label: t.projects.subprojectsLabel },
+  hasThemes && { id: "themes", label: t.projects.themesLabel },
 ].filter((section): section is { id: string; label: string } => Boolean(section));
 ---
 
@@ -61,7 +63,7 @@ const navSections = [
           )
         }
         <div>
-          <p class="text-sm font-semibold uppercase tracking-widest text-white/80">{project.name}</p>
+          <p class="text-sm font-semibold tracking-widest text-white/80">{project.name}</p>
           <h1 class="mt-2 text-balance text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h1>
         </div>
       </div>
@@ -70,7 +72,7 @@ const navSections = [
 
   <section class="mx-auto max-w-4xl px-6 py-16 sm:py-20">
     <nav
-      class="sticky top-20 z-40 -mx-6 border-b border-slate-200/70 bg-surface/95 px-6 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border"
+      class="sticky top-20 z-40 -mx-6 glass-bar border-b border-white/60 px-6 shadow-[0_1px_0_rgb(15_23_42/0.05)] sm:mx-0 sm:rounded-2xl sm:border sm:shadow-[0_8px_32px_rgb(15_23_42/0.06)]"
       aria-label={t.projects.sectionNavLabel}
     >
       <div class="flex items-center gap-1.5 pt-2 text-sm">
@@ -108,6 +110,22 @@ const navSections = [
           )
         }
         <p class:list={["text-lg leading-relaxed text-slate-700", hasRole && "mt-4"]}>{project.abstract ?? project.title}</p>
+        {
+          project.code && (
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <IconBadge href={project.code.repository} external>
+                <Icon name="github-logo" class="h-4 w-4" />
+                {t.projects.codeRepositoryLabel}
+              </IconBadge>
+              {project.code.doi && (
+                <IconBadge href={`https://doi.org/${project.code.doi}`} external>
+                  <Icon name="archive" class="h-4 w-4" />
+                  {t.projects.codeDoiLabel}: {project.code.doi}
+                </IconBadge>
+              )}
+            </div>
+          )
+        }
       </div>
     </section>
 
@@ -165,7 +183,7 @@ const navSections = [
                   {photoUrl ? (
                     <img src={photoUrl} alt={person.name} class="h-16 w-16 shrink-0 rounded-2xl object-cover" />
                   ) : (
-                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-slate-blue/10 text-lg font-semibold text-slate-blue">
+                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/70 text-lg font-semibold text-slate-blue ring-1 ring-slate-900/5">
                       {getInitials(person.name)}
                     </div>
                   )}
@@ -187,68 +205,46 @@ const navSections = [
     }
 
     {
-      hasSubprojects && (
-        <section id="subprojects" data-project-section class="mt-10 scroll-mt-44">
-          <h2 class="text-xl font-bold text-navy">{t.projects.subprojectsLabel}</h2>
-          <div class="mt-4 space-y-6">
-            {project.subprojects?.map((sub) => (
-              <Card class="p-6 sm:p-8">
-                <div class="flex items-start justify-between gap-4">
-                  <h3 class="rounded-lg bg-slate-blue/10 px-3 py-1.5 text-lg font-semibold text-navy">{sub.title}</h3>
-                  {sub.status && (
-                    <Pill tone="tint" class="shrink-0">
-                      {sub.status}
-                    </Pill>
+      hasThemes && (
+        <section id="themes" data-project-section class="mt-10 scroll-mt-44">
+          <h2 class="text-xl font-bold text-navy">{t.projects.themesLabel}</h2>
+          <div class="glass mt-4 divide-y divide-slate-900/5 rounded-2xl">
+            {project.themes?.map((sub, index) => (
+              <div class="flex gap-4 p-6 sm:gap-6 sm:p-8">
+                <span aria-hidden="true" class="w-8 shrink-0 text-2xl font-semibold leading-7 tabular-nums text-slate-blue/40 sm:w-10">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-lg font-semibold leading-7 text-navy">{sub.title}</h3>
+                  {sub.description && <p class="mt-3 text-sm leading-relaxed text-slate-600">{sub.description}</p>}
+
+                  {[
+                    { label: t.projects.articlesLabel, items: sub.articles?.filter((article) => !article.inPreparation) ?? [] },
+                    { label: t.projects.inPreparationLabel, items: sub.articles?.filter((article) => article.inPreparation) ?? [] },
+                  ].map(
+                    (group) =>
+                      group.items.length > 0 && (
+                        <div class="mt-6">
+                          <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-500">{group.label}</h4>
+                          <ul class="mt-3 list-disc space-y-3 pl-5 marker:text-slate-blue/40">
+                            {group.items.map((article) => (
+                              <li class="text-sm leading-relaxed">
+                                {article.url ? (
+                                  <a href={article.url} target="_blank" rel="noopener noreferrer" class="font-medium text-slate-blue hover:text-ice-ink">
+                                    {article.title}
+                                  </a>
+                                ) : (
+                                  <span class="font-medium text-navy">{article.title}</span>
+                                )}
+                                {article.venue && <span class="mt-0.5 block text-xs text-slate-500">{article.venue}</span>}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ),
                   )}
                 </div>
-                {sub.description && <p class="mt-3 text-sm leading-relaxed text-slate-600">{sub.description}</p>}
-
-                {sub.resources && sub.resources.length > 0 && (
-                  <div class="mt-6">
-                    <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.projects.resourcesLabel}</h4>
-                    <div class="mt-3 grid gap-3 sm:grid-cols-2">
-                      {sub.resources.map((resource) => (
-                        <a
-                          href={resource.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="group flex items-start gap-3 rounded-xl border border-slate-200 p-4 transition-colors hover:border-slate-blue/40 hover:bg-slate-blue/5"
-                        >
-                          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-blue/10 text-slate-blue">
-                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />
-                            </svg>
-                          </span>
-                          <span class="min-w-0">
-                            <span class="block text-sm font-medium text-navy group-hover:text-slate-blue">{resource.name}</span>
-                            {resource.description && <span class="mt-0.5 block text-xs text-slate-500">{resource.description}</span>}
-                          </span>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {sub.articles && sub.articles.length > 0 && (
-                  <div class="mt-6">
-                    <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.projects.articlesLabel}</h4>
-                    <ul class="mt-3 space-y-2">
-                      {sub.articles.map((article) => (
-                        <li class="text-sm leading-relaxed">
-                          {article.url ? (
-                            <a href={article.url} target="_blank" rel="noopener noreferrer" class="text-slate-blue hover:text-ice">
-                              {article.title}
-                            </a>
-                          ) : (
-                            <span class="text-navy">{article.title}</span>
-                          )}
-                          {article.venue && <span class="text-slate-500"> · {article.venue}</span>}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </Card>
+              </div>
             ))}
           </div>
         </section>

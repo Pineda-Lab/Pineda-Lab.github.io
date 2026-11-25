@@ -14,24 +14,22 @@ interface Bioethics {
   dataPrivacyStatement?: string;
 }
 
-interface SubprojectResource {
-  name: string;
-  link: string;
-  description?: string;
-}
-
-interface SubprojectArticle {
+interface ThemeArticle {
   title: string;
   venue?: string;
   url?: string;
+  inPreparation?: boolean;
 }
 
-interface Subproject {
+interface Theme {
   title: string;
-  status?: string;
   description?: string;
-  resources?: SubprojectResource[];
-  articles?: SubprojectArticle[];
+  articles?: ThemeArticle[];
+}
+
+interface ProjectCode {
+  repository: string;
+  doi?: string;
 }
 
 interface Funding {
@@ -44,10 +42,11 @@ interface ProjectInfo {
   title: string;
   logo?: string;
   abstract?: string;
+  code?: ProjectCode;
   role?: string;
   collaborators?: Collaborator[];
   bioethics?: Bioethics;
-  subprojects?: Subproject[];
+  themes?: Theme[];
   funding?: Funding;
 }
 
