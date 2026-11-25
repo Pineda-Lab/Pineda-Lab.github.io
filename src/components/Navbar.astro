@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Logo from "./Logo.astro";
 import { getLocale, useTranslations, locales } from "../i18n/utils";
@@ -51,7 +52,7 @@ const localeOptions = locales.map((loc) => ({
 }));
 ---
 
-<header class="sticky top-0 z-50 border-b border-slate-200/70 bg-surface/90 backdrop-blur">
+<header class="glass-bar sticky top-0 z-50 border-b border-white/60 shadow-[0_1px_0_rgb(15_23_42/0.05)]">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label={t.nav.mainNavLabel}>
     <a href={homeHref} class="flex items-center gap-3 text-navy">
       <Logo class="h-11 w-11 shrink-0" />
@@ -78,18 +79,16 @@ const localeOptions = locales.map((loc) => ({
                   ]}
                 >
                   {link.label}
-                  <svg id="projects-chevron" class="h-3 w-3 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
+                  <Icon name="caret-down" class="h-3 w-3 transition-transform" id="projects-chevron" />
                 </button>
                 <div
                   id="projects-menu"
                   role="menu"
-                  class="invisible absolute left-0 top-full mt-2 w-48 origin-top-left scale-95 rounded-xl border border-slate-200 bg-white py-1 opacity-0 shadow-lg transition-all"
+                  class="invisible absolute left-0 top-full mt-2 w-48 origin-top-left scale-95 glass-bar rounded-xl border border-white/70 py-1 opacity-0 shadow-lg ring-1 ring-slate-900/5 transition-all"
                 >
                   {
                     projectOptions.map((project) => (
-                      <a href={project.href} role="menuitem" class="block px-3 py-2 text-sm text-navy/80 hover:bg-slate-blue/5">
+                      <a href={project.href} role="menuitem" class="block px-3 py-2 text-sm text-navy/80 hover:bg-white/70">
                         {project.name}
                       </a>
                     ))
@@ -126,20 +125,14 @@ const localeOptions = locales.map((loc) => ({
           aria-controls="lang-menu"
           aria-label={t.nav.langSwitchLabel}
         >
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18" />
-            <path d="M12 3c2.5 2.7 3.8 6 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-6-3.8-9s1.3-6.3 3.8-9z" />
-          </svg>
+          <Icon name="globe" class="h-4 w-4" />
           <span>{locale.toUpperCase()}</span>
-          <svg id="lang-chevron" class="h-3 w-3 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
+          <Icon name="caret-down" class="h-3 w-3 transition-transform" id="lang-chevron" />
         </button>
         <div
           id="lang-menu"
           role="menu"
-          class="invisible absolute right-0 top-full mt-2 w-40 origin-top-right scale-95 rounded-xl border border-slate-200 bg-white py-1 opacity-0 shadow-lg transition-all"
+          class="invisible absolute right-0 top-full mt-2 w-40 origin-top-right scale-95 glass-bar rounded-xl border border-white/70 py-1 opacity-0 shadow-lg ring-1 ring-slate-900/5 transition-all"
         >
           {
             localeOptions.map((option) => (
@@ -151,14 +144,12 @@ const localeOptions = locales.map((loc) => ({
                 aria-current={option.active ? "true" : undefined}
                 class:list={[
                   "flex items-center justify-between gap-2 px-3 py-2 text-sm transition-colors",
-                  option.active ? "font-semibold text-slate-blue" : "text-navy/80 hover:bg-slate-blue/5",
+                  option.active ? "font-semibold text-slate-blue" : "text-navy/80 hover:bg-white/70",
                 ]}
               >
                 {option.label}
                 {option.active && (
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
+                  <Icon name="check" class="h-4 w-4" />
                 )}
               </a>
             ))
@@ -175,16 +166,12 @@ const localeOptions = locales.map((loc) => ({
       aria-controls="mobile-menu"
       aria-label={t.nav.toggleMenu}
     >
-      <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
-      </svg>
-      <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-      </svg>
+      <Icon name="list" class="h-6 w-6" id="icon-open" />
+      <Icon name="x" class="hidden h-6 w-6" id="icon-close" />
     </button>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-surface md:hidden">
+  <div id="mobile-menu" class="hidden border-t border-slate-900/5 md:hidden">
     <ul class="flex flex-col gap-1.5 px-6 py-4">
       {
         navLinks.map((link) => (
@@ -230,11 +217,7 @@ const localeOptions = locales.map((loc) => ({
         ))
       }
       <li class="mt-2 flex items-center justify-end gap-2 border-t border-slate-200/70 pt-3">
-        <svg class="h-4 w-4 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18" />
-          <path d="M12 3c2.5 2.7 3.8 6 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-6-3.8-9s1.3-6.3 3.8-9z" />
-        </svg>
+        <Icon name="globe" class="h-4 w-4 text-slate-500" />
         <div role="group" aria-label={t.nav.langSwitchLabel} class="flex gap-1.5">
           {
             localeOptions.map((option) =>

@@ -12,15 +12,15 @@ const { tone = "tint", uppercase = false, href, external = false, class: classNa
 const toneClasses: Record<NonNullable<Props["tone"]>, string> = {
   tint: "bg-slate-blue/10 text-slate-blue",
   solid: "bg-slate-blue text-white",
-  "rose-tint": "bg-rose/10 text-rose",
-  "rose-solid": "bg-rose text-white",
+  "rose-tint": "bg-rose/10 text-rose-ink",
+  "rose-solid": "bg-rose-ink text-white",
 };
 
 const hoverClasses: Record<NonNullable<Props["tone"]>, string> = {
   tint: "hover:bg-slate-blue/20",
   solid: "hover:bg-slate-blue/90",
   "rose-tint": "hover:bg-rose/20",
-  "rose-solid": "hover:bg-rose/90",
+  "rose-solid": "hover:bg-rose-ink/90",
 };
 
 const Tag = href ? "a" : "span";
