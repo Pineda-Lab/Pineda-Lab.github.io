@@ -66,7 +66,8 @@ const termDisplay = locale === "es" ? `${seasonLabel} ${year} (UNAM: ${termCode}
 const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
 
 // For a past offering: link to this course's most recent offering, if it's a different one
-const courseTerms = teaching[locale].programs.flatMap((program) => program.courses).find((c) => c.slug === courseSlug)?.terms ?? [];
+const program = teaching[locale].programs.find((p) => p.courses.some((c) => c.slug === courseSlug));
+const courseTerms = program?.courses.find((c) => c.slug === courseSlug)?.terms ?? [];
 const latestTerm = sortTermsDescending(courseTerms)[0];
 const latestOffering =
   past && latestTerm && latestTerm !== termCode
@@ -147,6 +148,13 @@ const latestOffering =
             >
               {t.teaching.classroomLinkText}
             </a>
+          </div>
+        )}
+
+        {program && (
+          <div class="mt-6 border-t border-slate-200 pt-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.teaching.programLabel}</h3>
+            <p class="mt-1 text-sm text-slate-600">{program.name}, ENES Morelia, UNAM</p>
           </div>
         )}
 

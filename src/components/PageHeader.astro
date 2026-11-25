@@ -9,14 +9,19 @@ interface Props {
 }
 
 const { eyebrow, title, description } = Astro.props;
+// Optional default slot: an aside shown beside the title (e.g. an institution logo)
+const hasAside = Astro.slots.has("default");
 ---
 
 <section class="relative overflow-hidden border-b border-slate-200/70 bg-surface">
   <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--color-ice)_0%,_transparent_60%)] opacity-20"></div>
   <LogoWatermark class="-right-10 -top-10 h-40 w-40 sm:h-52 sm:w-52" opacity="opacity-5" />
-  <div class="relative mx-auto max-w-6xl px-6 py-16 sm:py-20">
-    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-    <h1 class="mt-2 text-balance text-4xl font-bold tracking-tight text-navy sm:text-5xl">{title}</h1>
-    {description && <p class="mt-4 max-w-2xl text-lg text-slate-600">{description}</p>}
+  <div class:list={["relative mx-auto max-w-6xl px-6 py-16 sm:py-20", hasAside && "flex flex-col gap-8 md:flex-row md:items-center md:justify-between"]}>
+    <div>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h1 class="mt-2 text-balance text-4xl font-bold tracking-tight text-navy sm:text-5xl">{title}</h1>
+      {description && <p class="mt-4 max-w-2xl text-lg text-slate-600">{description}</p>}
+    </div>
+    {hasAside && <div class="shrink-0"><slot /></div>}
   </div>
 </section>
