@@ -1,7 +1,7 @@
 en:
   name: "Information and Communication Technologies"
   description: "This course prepares Business Administration students to strategically use Information and Communication Technologies as a core driver of managerial decision-making. Over the semester, students will cover information systems, cybersecurity, spreadsheets, databases, and Artificial Intelligence as a complementary tool for optimizing document management and organizational productivity."
-  classroomUrl: "https://classroom.google.com/c/ODc3NTQzNzg4NzUz?cjc=fl5wmudx"
+  classroomUrl: "https://classroom.google.com/c/ODc3NTQzNzg4NzUz"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Tuesdays and Fridays, 8:00–10:00 AM"
@@ -89,7 +89,7 @@ en:
 es:
   name: "Tecnologías de la Información y Comunicación"
   description: "Este curso capacita al estudiante de Administración en el uso estratégico de las Tecnologías de la Información y la Comunicación como motor principal para la toma de decisiones gerenciales. A lo largo del semestre se abordarán sistemas de información, ciberseguridad, hojas de cálculo, bases de datos e Inteligencia Artificial como herramienta complementaria para optimizar la gestión documental y la productividad en las organizaciones."
-  classroomUrl: "https://classroom.google.com/c/ODc3NTQzNzg4NzUz?cjc=fl5wmudx"
+  classroomUrl: "https://classroom.google.com/c/ODc3NTQzNzg4NzUz"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Martes y Viernes de 8:00am a 10:00am"

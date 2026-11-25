@@ -2,7 +2,7 @@ en:
   name: "Bioinformatics"
   description: "A theoretical-practical course introducing students to the computational analysis of clinical genomic data. It covers bioinformatics tools, genetic databases, data formats and handling large datasets, variant analysis, monogenic and polygenic risk models (GWAS and PRS), and results visualization, integrating scripting in Python, R, and the command line. By the end, students will be able to build bioinformatics pipelines and interpret genetic data with applications in personalized medicine."
   prerequisites: "Molecular biology (basic concepts of DNA, RNA, and genes); basic statistics (p-values and hypothesis testing); basic computer skills (file organization and operating systems); prior programming experience in Python, R, or another language is required to keep up with the course."
-  classroomUrl: "https://classroom.google.com/c/Nzg4NzU5MDYzMTAz?cjc=xaz7p7jl"
+  classroomUrl: "https://classroom.google.com/c/Nzg4NzU5MDYzMTAz"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Mondays and Wednesdays, 4:00–6:00 PM"
@@ -78,7 +78,7 @@ es:
   name: "Bioinformática"
   description: "Curso teórico-práctico que introduce a los estudiantes en el análisis computacional de datos genómicos clínicos. Cubre herramientas de bioinformática, bases de datos genéticas, formatos y manejo de grandes volúmenes de datos, análisis de variantes, modelos de riesgo monogénico y poligénico (GWAS y PRS), y visualización de resultados, integrando scripting en Python, R y línea de comandos. Al finalizar, los estudiantes serán capaces de construir pipelines bioinformáticos y de interpretar datos genéticos con aplicaciones en medicina personalizada."
   prerequisites: "Biología molecular (conceptos básicos sobre ADN, ARN y genes); estadística básica (incluyendo p-values y pruebas de hipótesis); manejo básico de computadoras (organización de archivos y uso de sistemas operativos); experiencia previa en Python, R u otros lenguajes es obligatoria para el seguimiento adecuado del curso."
-  classroomUrl: "https://classroom.google.com/c/Nzg4NzU5MDYzMTAz?cjc=xaz7p7jl"
+  classroomUrl: "https://classroom.google.com/c/Nzg4NzU5MDYzMTAz"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Lunes y Miércoles, 4:00–6:00 PM"

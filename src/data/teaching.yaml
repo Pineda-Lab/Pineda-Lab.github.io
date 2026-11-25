@@ -5,6 +5,9 @@ en:
   fallLabel: "Fall"
   springLabel: "Spring"
   currentLabel: "Current"
+  upcomingLabel: "Upcoming"
+  concludedNotice: "This offering has concluded."
+  latestOfferingLabel: "See the latest offering:"
   backLabel: "Back to Teaching"
   classroomLinkText: "Google Classroom"
   syllabusLinkText: "Syllabus (PDF)"
@@ -13,7 +16,8 @@ en:
   prerequisitesLabel: "Prerequisites"
   meetingScheduleLabel: "Meeting Time"
   locationLabel: "Location"
-  staffLabel: "Staff"
+  instructorLabel: "Instructor"
+  staffLabel: "Teaching team"
   gradingLabel: "Grading"
   policiesLabel: "Policies"
   navInfoLabel: "Info"
@@ -26,17 +30,21 @@ en:
     - name: "Bachelor's in Information Technologies for Sciences"
       courses:
         - slug: "digital-repositories"
+          icon: "database"
           name: "Digital Repositories"
-          terms: ["2024-2", "2025-2", "2026-2"]
+          terms: ["2024-2", "2025-2", "2026-2", "2027-2"]
         - slug: "bioinformatics"
+          icon: "dna"
           name: "Bioinformatics"
           terms: ["2026-1"]
         - slug: "data-mining"
+          icon: "chart-scatter"
           name: "Data Mining"
           terms: ["2027-1"]
     - name: "Bachelor's in Business Administration"
       courses:
         - slug: "ict"
+          icon: "devices"
           name: "Information and Communication Technologies"
           terms: ["2027-1"]
 
@@ -47,6 +55,9 @@ es:
   fallLabel: "Otoño"
   springLabel: "Primavera"
   currentLabel: "Vigente"
+  upcomingLabel: "Próximo"
+  concludedNotice: "Este semestre ya concluyó."
+  latestOfferingLabel: "Ver la edición más reciente:"
   backLabel: "Volver a Docencia"
   classroomLinkText: "Google Classroom"
   syllabusLinkText: "Temario (PDF)"
@@ -55,29 +66,34 @@ es:
   prerequisitesLabel: "Prerrequisitos"
   meetingScheduleLabel: "Horario"
   locationLabel: "Ubicación"
-  staffLabel: "Personal Docente"
+  instructorLabel: "Profesor"
+  staffLabel: "Equipo docente"
   gradingLabel: "Evaluación"
   policiesLabel: "Políticas"
   navInfoLabel: "Información"
-  navSyllabusLabel: "Programa (PDF)"
+  navSyllabusLabel: "Temario"
   navTopicsLabel: "Temario"
   sectionNavLabel: "Secciones del curso"
-  downloadSyllabusText: "Descarga el programa completo en PDF."
+  downloadSyllabusText: "Descarga el temario completo en PDF."
   readingsLabel: "Lecturas"
   programs:
     - name: "Licenciatura en Tecnologías para la Información en Ciencias"
       courses:
         - slug: "digital-repositories"
+          icon: "database"
           name: "Repositorios Digitales"
-          terms: ["2024-2", "2025-2", "2026-2"]
+          terms: ["2024-2", "2025-2", "2026-2", "2027-2"]
         - slug: "bioinformatics"
+          icon: "dna"
           name: "Bioinformática"
           terms: ["2026-1"]
         - slug: "data-mining"
+          icon: "chart-scatter"
           name: "Minería de Datos"
           terms: ["2027-1"]
     - name: "Licenciatura en Administración"
       courses:
         - slug: "ict"
+          icon: "devices"
           name: "Tecnologías de la Información y Comunicación"
           terms: ["2027-1"]

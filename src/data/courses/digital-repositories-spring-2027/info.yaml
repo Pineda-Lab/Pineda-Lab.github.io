@@ -1,0 +1,9 @@
+# Same course content and syllabus PDF as Spring 2026 (inherited via
+# `extends`). Add this offering's classroomUrl and logistics (schedule,
+# location) under en/es once assigned; add a syllabus.pdf + `syllabus:` only
+# if the PDF changes.
+extends: digital-repositories-spring-2026
+
+en: {}
+
+es: {}

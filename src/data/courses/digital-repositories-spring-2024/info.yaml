@@ -1,7 +1,7 @@
 en:
   name: "Digital Repositories"
   description: "This course offers a complete immersion into the world of Data Science, Information Systems, and Digital Repositories. It is designed to give students a deep understanding of the theoretical concepts and practical skills needed to navigate and lead in the field of information technology."
-  classroomUrl: "https://classroom.google.com/c/NjU3NjMyNTgzNjA5?cjc=wezpsby"
+  classroomUrl: "https://classroom.google.com/c/NjU3NjMyNTgzNjA5"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Tuesdays and Thursdays, 7:00–9:00 AM"
@@ -90,7 +90,7 @@ en:
 es:
   name: "Repositorios Digitales"
   description: "Este curso ofrece una inmersión completa en el mundo de la Ciencia de Datos, Sistemas de Información, y Repositorios Digitales. Está diseñado para proporcionar a los estudiantes un entendimiento profundo de los conceptos teóricos y habilidades prácticas necesarias para navegar y liderar en el campo de la tecnología de la información."
-  classroomUrl: "https://classroom.google.com/c/NjU3NjMyNTgzNjA5?cjc=wezpsby"
+  classroomUrl: "https://classroom.google.com/c/NjU3NjMyNTgzNjA5"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Martes y Jueves, 7:00–9:00 AM"

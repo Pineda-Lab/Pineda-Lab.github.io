@@ -28,6 +28,14 @@ export function chronologicalKey(term: string): number {
   return year * 2 + (season === "fall" ? 1 : 0);
 }
 
+export function isPastTerm(term: string, referenceDate: Date = new Date()): boolean {
+  return chronologicalKey(term) < chronologicalKey(getCurrentTerm(referenceDate));
+}
+
+export function isUpcomingTerm(term: string, referenceDate: Date = new Date()): boolean {
+  return chronologicalKey(term) > chronologicalKey(getCurrentTerm(referenceDate));
+}
+
 export function sortTermsDescending(terms: string[]): string[] {
   return [...terms].sort((a, b) => chronologicalKey(b) - chronologicalKey(a));
 }

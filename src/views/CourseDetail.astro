@@ -4,72 +4,42 @@ import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Card from "../components/Card.astro";
 import { getLocale, useTranslations } from "../i18n/utils";
-import { parseTerm, isCurrentTerm, splitCourseTermSlug } from "../utils/academicTerm";
-import { resolveCourseAsset } from "../utils/courseAssets";
+import teaching from "../data/teaching.yaml";
+import { parseTerm, isCurrentTerm, isPastTerm, isUpcomingTerm, sortTermsDescending, courseTermSlug, splitCourseTermSlug } from "../utils/academicTerm";
+import { getCourse } from "../utils/courses";
 import { getInitials } from "../utils/initials";
-
-interface StaffMember {
-  name: string;
-  role: string;
-  email?: string;
-  photo?: string;
-}
-
-interface ReadingEntry {
-  label: string;
-  url?: string;
-}
-
-interface Topic {
-  title: string;
-  subtopics?: string[];
-}
-
-interface CourseInfo {
-  name: string;
-  description: string;
-  prerequisites?: string;
-  classroomUrl: string;
-  syllabus: string;
-  logistics?: { schedule?: string; location?: string };
-  staff?: StaffMember[];
-  topics?: Topic[];
-  grading?: { component: string; percentage: number; description?: string }[];
-  policies?: string[];
-  readingsNote?: string;
-  readings?: ReadingEntry[];
-  project?: { title: string; description?: string };
-}
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
 const courseTermParam = Astro.params.courseTerm!;
-const { term: termCode } = splitCourseTermSlug(courseTermParam)!;
+const { courseSlug, term: termCode } = splitCourseTermSlug(courseTermParam)!;
 
-// Each course-semester is a folder under src/data/courses/<courseTermParam>/
-// holding info.yaml and any real files (syllabus PDF, staff photos, etc.) —
-// globbed rather than statically imported since the file set isn't known
-// ahead of time.
-const infoFiles = import.meta.glob<{ en: CourseInfo; es: CourseInfo }>("../data/courses/*/info.yaml", {
-  eager: true,
-});
+// Loads this offering's info.yaml, following `extends` to an earlier offering
+// for inherited content (see utils/courses.ts)
+const { info: course, resolveAsset } = getCourse(courseTermParam, locale);
 
-const infoEntry = Object.entries(infoFiles).find(([path]) => path.endsWith(`/${courseTermParam}/info.yaml`));
-const course = infoEntry![1][locale];
-
-const syllabusUrl = resolveCourseAsset(courseTermParam, course.syllabus);
+const syllabusUrl = course.syllabus ? resolveAsset("syllabus", course.syllabus) : null;
 
 // A staff photo can be a filename colocated in this course's folder, or an
 // absolute path to a site-wide asset (e.g. the PI headshot already used on
 // the People page) — the leading "/" tells the two apart.
 function resolvePhoto(photo?: string): string | null {
   if (!photo) return null;
-  return photo.startsWith("/") ? photo : resolveCourseAsset(courseTermParam, photo);
+  return photo.startsWith("/") ? photo : resolveAsset("staff", photo);
 }
 
+const current = isCurrentTerm(termCode);
+const past = isPastTerm(termCode);
+const upcoming = isUpcomingTerm(termCode);
+
 const hasPrerequisites = Boolean(course.prerequisites);
-const hasLogistics = Boolean(course.logistics?.schedule || course.logistics?.location);
+// Room/schedule and the Classroom link only matter to students of a running (or about-to-start) offering
+const hasLogistics = !past && Boolean(course.logistics?.schedule || course.logistics?.location);
+const showClassroom = current && Boolean(course.classroomUrl);
+
+// One instructor reads as "Instructor"; more than one as the teaching team
+const staffLabel = (course.staff?.length ?? 0) > 1 ? t.teaching.staffLabel : t.teaching.instructorLabel;
 const hasStaff = Boolean(course.staff?.length);
 const hasSyllabus = Boolean(syllabusUrl);
 const hasTopics = Boolean(course.topics?.length);
@@ -80,7 +50,7 @@ const hasProject = Boolean(course.project?.title);
 
 const navSections = [
   { id: "info", label: t.teaching.navInfoLabel },
-  hasStaff && { id: "staff", label: t.teaching.staffLabel },
+  hasStaff && { id: "staff", label: staffLabel },
   hasSyllabus && { id: "syllabus", label: t.teaching.navSyllabusLabel },
   hasTopics && { id: "topics", label: t.teaching.navTopicsLabel },
   hasGrading && { id: "grading", label: t.teaching.gradingLabel },
@@ -91,10 +61,23 @@ const navSections = [
 
 const { season, year } = parseTerm(termCode);
 const seasonLabel = season === "fall" ? t.teaching.fallLabel : t.teaching.springLabel;
-const current = isCurrentTerm(termCode);
 const termDisplay = locale === "es" ? `${seasonLabel} ${year} (UNAM: ${termCode})` : `${seasonLabel} ${year}`;
 
 const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
+
+// For a past offering: link to this course's most recent offering, if it's a different one
+const courseTerms = teaching[locale].programs.flatMap((program) => program.courses).find((c) => c.slug === courseSlug)?.terms ?? [];
+const latestTerm = sortTermsDescending(courseTerms)[0];
+const latestOffering =
+  past && latestTerm && latestTerm !== termCode
+    ? (() => {
+        const latest = parseTerm(latestTerm);
+        return {
+          href: getRelativeLocaleUrl(locale, `/teaching/${courseTermSlug(courseSlug, latestTerm)}`),
+          label: `${latest.season === "fall" ? t.teaching.fallLabel : t.teaching.springLabel} ${latest.year}`,
+        };
+      })()
+    : null;
 ---
 
 <Layout title={`${course.name} · ${seasonLabel} ${year}`} description={course.description || t.teaching.description}>
@@ -102,7 +85,7 @@ const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
 
   <section class="mx-auto max-w-4xl px-6 py-16 sm:py-20">
     <nav
-      class="sticky top-20 z-40 -mx-6 border-b border-slate-200/70 bg-surface/95 px-6 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border"
+      class="sticky top-20 z-40 -mx-6 glass-bar border-b border-white/60 px-6 shadow-[0_1px_0_rgb(15_23_42/0.05)] sm:mx-0 sm:rounded-2xl sm:border sm:shadow-[0_8px_32px_rgb(15_23_42/0.06)]"
       aria-label={t.teaching.sectionNavLabel}
     >
       <div class="flex items-center gap-1.5 pt-2 text-sm">
@@ -133,14 +116,28 @@ const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
       <Card>
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-lg font-semibold text-navy">{termDisplay}</h2>
-          {current && (
-            <span class="rounded-full bg-rose px-3 py-1 text-xs font-semibold text-white">
-              {t.teaching.currentLabel}
+          {(current || upcoming) && (
+            <span class:list={["text-xs font-semibold uppercase tracking-wide", current ? "text-rose-ink" : "text-slate-500"]}>
+              {current ? t.teaching.currentLabel : t.teaching.upcomingLabel}
             </span>
           )}
         </div>
 
-        {course.classroomUrl && (
+        {past && (
+          <p class="mt-3 text-sm text-slate-600">
+            {t.teaching.concludedNotice}
+            {latestOffering && (
+              <>
+                {" "}
+                <a href={latestOffering.href} class="font-medium text-slate-blue hover:text-ice-ink">
+                  {t.teaching.latestOfferingLabel} {latestOffering.label} &rarr;
+                </a>
+              </>
+            )}
+          </p>
+        )}
+
+        {showClassroom && (
           <div class="mt-4">
             <a
               href={course.classroomUrl}
@@ -185,7 +182,7 @@ const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
 
     {hasStaff && (
       <section id="staff" data-course-section class="mt-10 scroll-mt-44">
-        <h2 class="text-xl font-bold text-navy">{t.teaching.staffLabel}</h2>
+        <h2 class="text-xl font-bold text-navy">{staffLabel}</h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           {
             course.staff?.map((member) => {
@@ -195,7 +192,7 @@ const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
                   {photoUrl ? (
                     <img src={photoUrl} alt={member.name} class="h-16 w-16 shrink-0 rounded-2xl object-cover" />
                   ) : (
-                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-slate-blue/10 text-lg font-semibold text-slate-blue">
+                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/70 text-lg font-semibold text-slate-blue ring-1 ring-slate-900/5">
                       {getInitials(member.name)}
                     </div>
                   )}
@@ -203,7 +200,7 @@ const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
                     <p class="font-semibold text-navy">{member.name}</p>
                     <p class="text-sm text-slate-500">{member.role}</p>
                     {member.email && (
-                      <a href={`mailto:${member.email}`} class="break-all text-sm text-slate-blue hover:text-ice">
+                      <a href={`mailto:${member.email}`} class="break-all text-sm text-slate-blue hover:text-ice-ink">
                         {member.email}
                       </a>
                     )}
@@ -300,7 +297,7 @@ const teachingHref = getRelativeLocaleUrl(locale, "/teaching");
               course.readings?.map((reading) => (
                 <li>
                   {reading.url ? (
-                    <a href={reading.url} target="_blank" rel="noopener noreferrer" class="text-slate-blue hover:text-ice">
+                    <a href={reading.url} target="_blank" rel="noopener noreferrer" class="text-slate-blue hover:text-ice-ink">
                       {reading.label}
                     </a>
                   ) : (

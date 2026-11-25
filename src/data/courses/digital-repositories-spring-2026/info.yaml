@@ -1,7 +1,7 @@
 en:
   name: "Digital Repositories"
   description: "This course offers a complete immersion into the world of Data Science, Information Systems, and Digital Repositories. It is designed to give students a deep understanding of the theoretical concepts and practical skills needed to navigate and lead in the field of information technology."
-  classroomUrl: "https://classroom.google.com/c/NzkzNTgwODA0NzQ1?cjc=k3fetg4d"
+  classroomUrl: "https://classroom.google.com/c/NzkzNTgwODA0NzQ1"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Mondays and Wednesdays, 8:00–10:00 AM"
@@ -20,7 +20,6 @@ en:
         - "Repository Evaluation"
     - title: "Data Science"
       subtopics:
-        - "Exploratory Data Analysis"
         - "Exploratory Data Analysis"
         - "Data Visualization"
         - "Machine Learning"
@@ -91,7 +90,7 @@ en:
 es:
   name: "Repositorios Digitales"
   description: "Este curso ofrece una inmersión completa en el mundo de la Ciencia de Datos, Sistemas de Información, y Repositorios Digitales. Está diseñado para proporcionar a los estudiantes un entendimiento profundo de los conceptos teóricos y habilidades prácticas necesarias para navegar y liderar en el campo de la tecnología de la información."
-  classroomUrl: "https://classroom.google.com/c/NzkzNTgwODA0NzQ1?cjc=k3fetg4d"
+  classroomUrl: "https://classroom.google.com/c/NzkzNTgwODA0NzQ1"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Lunes y Miércoles, 8:00–10:00 AM"
@@ -110,7 +109,6 @@ es:
         - "Evaluación de repositorios"
     - title: "Ciencia de Datos"
       subtopics:
-        - "Análisis exploratorio de datos"
         - "Análisis exploratorio de datos"
         - "Visualización de Datos"
         - "Machine Learning"

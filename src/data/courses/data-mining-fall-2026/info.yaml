@@ -1,7 +1,7 @@
 en:
   name: "Data Mining"
   description: "This course covers the analysis and extraction of patterns in datasets using unsupervised machine learning methods and advanced techniques. Students will learn to structure analytical projects and apply ensemble methods, clustering, association rules, and dimensionality reduction. The approach combines theoretical foundations with hands-on implementation in Python to solve data problems in scientific and technological domains."
-  classroomUrl: "https://classroom.google.com/c/ODcxMjUyMTk2OTEw?cjc=s3yjoh7r"
+  classroomUrl: "https://classroom.google.com/c/ODcxMjUyMTk2OTEw"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Mondays and Thursdays, 8:30–10:00 AM"
@@ -68,7 +68,7 @@ en:
 es:
   name: "Minería de Datos"
   description: "Este curso aborda el análisis y la extracción de patrones en conjuntos de datos utilizando métodos de aprendizaje automático no supervisado y técnicas avanzadas. Los estudiantes aprenderán a estructurar proyectos analíticos, aplicar métodos de ensamble, agrupamiento (clustering), reglas de asociación y reducción de dimensionalidad. El enfoque combina la fundamentación teórica con la implementación práctica en Python para resolver problemas de datos en áreas científicas y tecnológicas."
-  classroomUrl: "https://classroom.google.com/c/ODcxMjUyMTk2OTEw?cjc=s3yjoh7r"
+  classroomUrl: "https://classroom.google.com/c/ODcxMjUyMTk2OTEw"
   syllabus: "syllabus.pdf"
   logistics:
     schedule: "Lunes y Jueves, 8:30–10:00 AM"

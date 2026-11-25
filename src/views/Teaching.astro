@@ -3,53 +3,68 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Card from "../components/Card.astro";
+import Icon from "../components/Icon.astro";
 import { getLocale, useTranslations } from "../i18n/utils";
-import { parseTerm, isCurrentTerm, sortTermsDescending, courseTermSlug, chronologicalKey } from "../utils/academicTerm";
+import { parseTerm, isCurrentTerm, isUpcomingTerm, sortTermsDescending, courseTermSlug, chronologicalKey } from "../utils/academicTerm";
+import { getCourse } from "../utils/courses";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
+
+// One stacked list of every course, most recently offered first; the program
+// becomes a small label on each card instead of a section of its own
+const courses = t.teaching.programs
+  .flatMap((program) =>
+    program.courses.map((course) => {
+      const terms = sortTermsDescending(course.terms);
+      const latestCourseTerm = courseTermSlug(course.slug, terms[0]);
+      return { ...course, terms, program: program.name, description: getCourse(latestCourseTerm, locale).info.description };
+    }),
+  )
+  .sort((a, b) => chronologicalKey(b.terms[0]) - chronologicalKey(a.terms[0]));
 ---
 
 <Layout title={t.teaching.title} description={t.teaching.description}>
   <PageHeader eyebrow={t.teaching.eyebrow} title={t.teaching.title} description={t.teaching.description} />
 
-  <section class="mx-auto max-w-6xl space-y-12 px-6 py-16 sm:py-20">
-    {
-      t.teaching.programs.map((program) => (
-        <div>
-          <h2 class="text-xl font-bold text-navy">{program.name}</h2>
-          <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[...program.courses]
-              .sort((a, b) => chronologicalKey(sortTermsDescending(b.terms)[0]) - chronologicalKey(sortTermsDescending(a.terms)[0]))
-              .map((course) => (
-              <Card>
-                <h3 class="font-semibold text-navy">{course.name}</h3>
-                <div class="mt-4 flex flex-wrap gap-3">
-                  {sortTermsDescending(course.terms).map((term) => {
-                    const { season, year } = parseTerm(term);
-                    const seasonLabel = season === "fall" ? t.teaching.fallLabel : t.teaching.springLabel;
-                    const current = isCurrentTerm(term);
-                    return (
-                      <a
-                        href={getRelativeLocaleUrl(locale, `/teaching/${courseTermSlug(course.slug, term)}`)}
-                        class:list={[
-                          "flex flex-col items-start gap-1 rounded-2xl px-4 py-3 leading-tight transition-opacity hover:opacity-80",
-                          current ? "bg-rose text-white" : "bg-slate-blue/10 text-slate-blue",
-                        ]}
-                      >
-                        <span class="text-base font-semibold">
-                          {seasonLabel} {year}
+  <section class="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl space-y-4">
+      {
+        courses.map((course) => (
+          <Card class="flex gap-4 sm:gap-6">
+            <Icon name={course.icon} class="h-10 w-10 text-slate-blue" />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-medium text-slate-500">{course.program}</p>
+              <h2 class="mt-1 text-lg font-semibold text-navy">{course.name}</h2>
+              {course.description && <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">{course.description}</p>}
+              <div class="flex flex-wrap gap-2 pt-4">
+                {course.terms.map((term) => {
+                  const { season, year } = parseTerm(term);
+                  const seasonLabel = season === "fall" ? t.teaching.fallLabel : t.teaching.springLabel;
+                  const current = isCurrentTerm(term);
+                  const upcoming = isUpcomingTerm(term);
+                  return (
+                    <a
+                      href={getRelativeLocaleUrl(locale, `/teaching/${courseTermSlug(course.slug, term)}`)}
+                      class="glass-bar flex flex-col items-start rounded-xl border border-white/70 px-3 py-2 leading-tight ring-1 ring-slate-900/5 transition-colors hover:bg-white"
+                    >
+                      <span class="text-sm font-semibold text-slate-blue">
+                        {seasonLabel} {year}
+                      </span>
+                      {(current || upcoming) && (
+                        <span class:list={["mt-0.5 text-[11px] font-semibold uppercase tracking-wide", current ? "text-rose-ink" : "text-slate-500"]}>
+                          {current ? t.teaching.currentLabel : t.teaching.upcomingLabel}
                         </span>
-                        {locale === "es" && <span class="text-xs font-normal opacity-70">UNAM: {term}</span>}
-                      </a>
-                    );
-                  })}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      ))
-    }
+                      )}
+                      {locale === "es" && <span class="mt-0.5 text-[11px] text-slate-500">UNAM: {term}</span>}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </Card>
+        ))
+      }
+    </div>
   </section>
 </Layout>
