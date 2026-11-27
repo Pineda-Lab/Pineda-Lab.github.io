@@ -9,6 +9,15 @@ en:
   details_keywords: "Keywords"
   content:
     publications:
+      - type: "Pre-print"
+        line: "digital-health"
+        title: "DiabetIA: A Longitudinal Electronic Health Record Dataset for Diabetes Research from Mexico"
+        authors: "López-Pineda, A., Tripp, J., Santana-Quinteros, D., Flores-Garrido, M., García-Velázquez, L. M., Figueroa-Mora, K. M., Gómez-García, A., & Alvarez-Aguilar, C."
+        date: "2026"
+        journal: "medRxiv"
+        url: "https://doi.org/10.64898/2026.11.24.26368871"
+        keywords: ["DiabetIA", "electronic health records", "longitudinal dataset", "type 2 diabetes", "primary care"]
+
       - type: "Software"
         line: "digital-health"
         title: "DiabetIA: analysis code"
@@ -218,6 +227,15 @@ es:
   details_keywords: "Palabras clave"
   content:
     publications:
+      - type: "Pre-publicación"
+        line: "digital-health"
+        title: "DiabetIA: A Longitudinal Electronic Health Record Dataset for Diabetes Research from Mexico"
+        authors: "López-Pineda, A., Tripp, J., Santana-Quinteros, D., Flores-Garrido, M., García-Velázquez, L. M., Figueroa-Mora, K. M., Gómez-García, A., & Alvarez-Aguilar, C."
+        date: "2026"
+        journal: "medRxiv"
+        url: "https://doi.org/10.64898/2026.11.24.26368871"
+        keywords: ["DiabetIA", "electronic health records", "longitudinal dataset", "type 2 diabetes", "primary care"]
+
       - type: "Software"
         line: "digital-health"
         title: "DiabetIA: analysis code"

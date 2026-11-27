@@ -42,6 +42,9 @@ en:
       articles:
         - title: "Construyendo un repositorio institucional, interoperable y digital para facilitar la investigación de DM2"
           venue: "Poster, 1er Congreso de Salud Digital UNAM, 2024"
+        - title: "DiabetIA: A Longitudinal Electronic Health Record Dataset for Diabetes Research from Mexico"
+          venue: "medRxiv preprint, 2026"
+          url: "https://doi.org/10.64898/2026.11.24.26368871"
         - title: "DiabetIA: analysis code"
           venue: "Software, Zenodo, 2026"
           url: "https://doi.org/10.5281/zenodo.24492705"
@@ -101,6 +104,9 @@ es:
       articles:
         - title: "Construyendo un repositorio institucional, interoperable y digital para facilitar la investigación de DM2"
           venue: "Póster, 1er Congreso de Salud Digital UNAM, 2024"
+        - title: "DiabetIA: A Longitudinal Electronic Health Record Dataset for Diabetes Research from Mexico"
+          venue: "Preprint en medRxiv, 2026"
+          url: "https://doi.org/10.64898/2026.11.24.26368871"
         - title: "DiabetIA: analysis code"
           venue: "Software, Zenodo, 2026"
           url: "https://doi.org/10.5281/zenodo.24492705"
