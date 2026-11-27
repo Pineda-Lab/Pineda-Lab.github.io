@@ -1,7 +1,7 @@
 en:
   name: "DiabetIA"
   title: "Longitudinal study for the development of predictive models for chronic complications of type 2 diabetes mellitus"
-  abstract: "DiabetIA is a digital health research initiative focused on developing machine learning predictive models to anticipate chronic complications in patients with Type 2 Diabetes Mellitus. The project combines advanced data science with clinical information governance to advance precision medicine in Mexico."
+  abstract: "DiabetIA is a digital health research initiative that builds machine learning models to anticipate type 2 diabetes and its chronic complications in Mexico. Its foundation is a longitudinal dataset derived from the primary care electronic health records of the Instituto Mexicano del Seguro Social (IMSS): the first release covers 136,674 adults followed in six family medicine units in Michoacán between 2005 and 2020, with more than 3.2 million visits including diagnoses, anthropometry, vital signs, laboratory results and prescriptions. At baseline, 24.4% of patients had type 2 diabetes, 37.1% hypertension and 32.3% obesity. The dataset is freely available to support research on chronic disease trajectories in an underrepresented population."
   logo: "/images/projects/diabetia-logo.png"
   code:
     repository: "https://github.com/Pineda-Lab/diabetia_dataset"
@@ -63,7 +63,7 @@ en:
 es:
   name: "DiabetIA"
   title: "Estudio longitudinal para el desarrollo de modelos predictivos de complicaciones crónicas de la diabetes mellitus tipo 2"
-  abstract: "DiabetIA es una iniciativa de investigación en salud digital enfocada en el desarrollo de modelos predictivos de aprendizaje automático para anticipar complicaciones crónicas en pacientes con Diabetes Mellitus Tipo 2. El proyecto combina ciencia de datos avanzada y gobernanza de información clínica para impulsar la medicina de precisión en México."
+  abstract: "DiabetIA es una iniciativa de investigación en salud digital que desarrolla modelos de aprendizaje automático para anticipar la diabetes tipo 2 y sus complicaciones crónicas en México. Su base es un conjunto de datos longitudinal derivado de los expedientes clínicos electrónicos de primer nivel del Instituto Mexicano del Seguro Social (IMSS): la primera versión incluye a 136,674 adultos atendidos en seis unidades de medicina familiar de Michoacán entre 2005 y 2020, con más de 3.2 millones de consultas que reúnen diagnósticos, antropometría, signos vitales, resultados de laboratorio y prescripciones. Al inicio del seguimiento, 24.4% de los pacientes tenía diabetes tipo 2, 37.1% hipertensión y 32.3% obesidad. El conjunto de datos está disponible libremente para impulsar la investigación sobre trayectorias de enfermedades crónicas en una población subrepresentada."
   logo: "/images/projects/diabetia-logo.png"
   code:
     repository: "https://github.com/Pineda-Lab/diabetia_dataset"
